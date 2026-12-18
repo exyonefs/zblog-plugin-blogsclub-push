@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin version="php">
+<id>exyone_blogsclub_push</id>
+<name>BlogsClub 主动推送</name>
+<url>https://blog.exyon.ee/</url>
+<note>发布文章后主动推送到 BlogsClub，支持队列、失败重试与推送日志。</note>
+<description>通过 BlogsClub 开放推送接口主动提交文章。PushID / PushKey 仅在本地用于计算 HMAC-SHA256 签名，不会随请求发送。支持发布后自动推送、手动推送、存量补推、失败自动重试与推送日志。</description>
+<path>include.php</path>
+<include>include.php</include>
+<level>1</level>
+<author>
+  <name>BlogsClub / exyone</name>
+  <email></email>
+  <url>https://blog.exyon.ee/</url>
+</author>
+<source>
+  <name>BlogsClubPush</name>
+  <email></email>
+  <url>https://github.com/exyonefs/zblog-plugin-blogsclub-push</url>
+</source>
+<adapted>173540</adapted>
+<version>1.2.0</version>
+<pubdate>2026-12-18</pubdate>
+<modified>2026-12-18</modified>
+<price>0</price>
+<phpver>5.6</phpver>
+<advanced>
+  <dependency></dependency>
+  <rewritefunctions></rewritefunctions>
+  <existsfunctions></existsfunctions>
+  <conflict></conflict>
+</advanced>
+<sidebars>
+  <sidebar1></sidebar1>
+  <sidebar2></sidebar2>
+  <sidebar3></sidebar3>
+  <sidebar4></sidebar4>
+  <sidebar5></sidebar5>
+</sidebars>
+</plugin>
