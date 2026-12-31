@@ -23,11 +23,11 @@ if (!defined('ZBP_PATH')) {
     <?php endif; ?>
     <?php if ($siteHost !== ''): ?>
     <div class="bcp-notice bcp-domain-note">
-      <strong>域名要求：</strong>当前站点地址为 <code><?php echo bcp_esc($siteHost); ?></code>，推送时文章的 <code>link</code> 会用该地址生成。BlogsClub 要求 <code>link</code> 的域名与凭证绑定的博客域名<strong>完全一致</strong>——这与是否为内网/本地地址无关，只要域名不一致（其他域名、备用域名、子域名、<code>www</code> 前缀差异等）都会被接口拒绝且不扣额度。若站点存在多个域名，请把 Z-BlogPHP 固定域名（<code>ZC_BLOG_HOST</code>）设为与凭证一致的认证域名，并用该域名访问后台后再推送。
+      <strong>域名要求：</strong>当前站点地址为 <code><?php echo bcp_esc($siteHost); ?></code>，推送时文章的 <code>link</code> 会用该地址生成。BlogsClub 要求 <code>link</code> 的域名与凭证绑定的博客域名<strong>完全一致</strong>，只要域名不一致（其他域名、备用域名、子域名、<code>www</code> 前缀差异等）都会被接口拒绝且不扣额度。若站点存在多个域名，请把 Z-BlogPHP 固定域名（<code>ZC_BLOG_HOST</code>）设为与凭证一致的认证域名，并用该域名访问后台后再推送。
     </div>
     <?php else: ?>
     <div class="bcp-notice bcp-domain-note">
-      <strong>域名要求：</strong>当前站点地址为空，推送链接无法正确生成。BlogsClub 要求推送参数 <code>link</code> 的域名与凭证绑定的博客域名<strong>完全一致</strong>（与是否为内网/本地地址无关，任何不一致都会拒绝且不扣额度）；请先把 Z-BlogPHP 固定域名（<code>ZC_BLOG_HOST</code>）设为凭证绑定的博客域名。
+      <strong>域名要求：</strong>当前站点地址为空，推送链接无法正确生成。BlogsClub 要求推送参数 <code>link</code> 的域名与凭证绑定的博客域名<strong>完全一致</strong>，任何不一致都会被拒绝且不扣额度；请先把 Z-BlogPHP 固定域名（<code>ZC_BLOG_HOST</code>）设为凭证绑定的博客域名。
     </div>
     <?php endif; ?>
     <?php if ($queue > 0): ?>
