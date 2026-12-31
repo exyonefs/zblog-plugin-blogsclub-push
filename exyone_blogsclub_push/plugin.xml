@@ -4,8 +4,8 @@
 <name>BlogsClub 主动推送</name>
 <url>https://blog.exyon.ee/</url>
 <note>发布文章后主动推送到 BlogsClub，支持队列、失败重试与推送日志。</note>
-<description>通过 BlogsClub 开放推送接口主动提交文章。PushID / PushKey 仅在本地用于计算 HMAC-SHA256 签名，不会随请求发送。支持发布后自动推送、手动推送、存量补推、失败自动重试与推送日志。</description>
-<path>include.php</path>
+<description>通过 BlogsClub 开放推送接口主动提交文章。PushID / PushKey 仅在本地用于计算 HMAC-SHA256 签名，不会随请求发送。支持发布后自动推送、手动推送、存量补推、失败自动重试与推送日志。采用多文件分层架构：include.php 负责注册与生命周期，main.php 为后台面板入口，core/ 按配置、数据库、文章、推送、队列、日志、AJAX、钩子等职责拆分，ui/ 与 assets/ 存放面板模板、样式与脚本。推送链接域名必须与 BlogsClub 凭证绑定的博客域名完全一致，域名不一致会被接口拒绝且不扣额度（与是否为内网/本地地址无关）。</description>
+<path>main.php</path>
 <include>include.php</include>
 <level>1</level>
 <author>
@@ -19,9 +19,9 @@
   <url>https://github.com/exyonefs/zblog-plugin-blogsclub-push</url>
 </source>
 <adapted>173540</adapted>
-<version>1.2.0</version>
+<version>1.3.0</version>
 <pubdate>2026-12-18</pubdate>
-<modified>2026-12-18</modified>
+<modified>2026-12-31</modified>
 <price>0</price>
 <phpver>5.6</phpver>
 <advanced>

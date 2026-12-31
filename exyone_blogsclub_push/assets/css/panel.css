@@ -1,0 +1,16 @@
+.bcp-cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 15px}
+.bcp-card{flex:1 1 180px;min-width:150px;max-width:100%;box-sizing:border-box;background:#fff;border:1px solid #e8ecf2;border-radius:8px;padding:14px 16px}
+.bcp-card-label{font-size:12px;color:#999;margin-bottom:6px}
+.bcp-card-value{font-size:20px;font-weight:600;color:#333;word-break:break-all}
+.bcp-card-sub{font-size:12px;color:#aaa;margin-top:6px;word-break:break-all}
+.bcp-ok{color:#46c07a}.bcp-err{color:#e74c3c}.bcp-warn{color:#e67e22}
+.bcp-toolbar-btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bcp-badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
+.bcp-badge-success{background:#e6f7ee;color:#1e9e5a}.bcp-badge-error{background:#fdeaea;color:#dc3545}
+.bcp-badge-skip{background:#f0f2f5;color:#888}.bcp-badge-pending{background:#fff7e6;color:#d48806}.bcp-badge-sending{background:#e6f4ff;color:#1677ff}
+.bcp-alert,.bcp-notice{padding:8px 12px;border-radius:4px;margin:10px 0}.bcp-alert{background:#fdeaea;color:#a93226}.bcp-notice{background:#fff7e6;color:#a86a00}
+.bcp-domain-note{line-height:1.7}
+.bcp-domain-note code{padding:1px 5px;border-radius:3px;background:#f6e7c8;color:#7a4a00;font-size:12px}
+#bcp-message{word-break:break-word}
+@media(max-width:767px){.bcp-cards{gap:10px}.bcp-card{flex:1 1 calc(50% - 5px);padding:12px 14px}.bcp-card-value{font-size:18px}.bcp-toolbar-btns .button{flex:1 1 auto}}
+@media(max-width:400px){.bcp-card{flex:1 1 100%}}

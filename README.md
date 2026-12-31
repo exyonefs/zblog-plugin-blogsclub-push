@@ -1,6 +1,6 @@
 # BlogsClub 主动推送（Z-BlogPHP 插件）
 
-通过 BlogsClub 开放推送接口主动提交文章，无需等待 BlogsClub 抓取。插件采用**单文件扁平架构**（`include.php`），后台面板、设置、AJAX、队列、签名与日志全部集中在一个文件内。
+通过 BlogsClub 开放推送接口主动提交文章，无需等待 BlogsClub 抓取。插件采用**多文件分层架构**：`include.php` 负责插件注册与生命周期，`main.php` 为后台面板入口，业务逻辑按职责拆分在 `core/`，面板模板与静态资源位于 `ui/` 和 `assets/`。
 
 - 插件 ID：`exyone_blogsclub_push`
 - 接口地址：`POST https://www.blogsclub.org/openPush`
@@ -27,16 +27,19 @@
 
 ## 重要：站点域名要求
 
-BlogsClub 要求推送参数 `link` 的域名与凭证绑定的博客域名一致。
+**BlogsClub 要求推送参数 `link` 的域名与凭证绑定的博客域名完全一致。**
 
-插件使用 Z-BlogPHP 的 `$zbp->host` 生成文章链接。Z-BlogPHP 默认按当前访问后台的 `HTTP_HOST` 动态识别站点地址。注意：**凡是与 BlogsClub 认证域名不一样的域名（其他域名、备用域名、二级域名等）都不通过**——推送链接会使用当前访问后台的域名，接口会直接拒绝且不扣额度。
+插件使用 Z-BlogPHP 的 `$zbp->host` 生成文章链接。Z-BlogPHP 默认按当前访问后台的 `HTTP_HOST` 动态识别站点地址，因此：
+
+- **只要链接域名与凭证绑定的博客域名不一致，推送就会被接口拒绝且不扣额度**——这与站点是否为内网/本地地址没有任何关系。即使站点是正常公网域名，只要它和凭证绑定域名不同（其他域名、备用域名、二级域名、`www` 前缀差异等），同样不通过。
+- 推送链接会使用当前访问后台的域名；用哪个域名访问后台，推送就带哪个域名的链接。
 
 解决方法：
 
 - 在 Z-BlogPHP 后台启用固定域名（设置 `ZC_BLOG_HOST`）为与 BlogsClub 凭证一致的认证域名；
 - 或直接使用该认证域名访问后台后再推送。
 
-面板只会在检测到内网/本地地址（`localhost`、`127.*`、`10.*`、`192.168.*`、`172.16-31.*`）时给出提示；但即使不是内网地址，只要与 BlogsClub 认证域名不一样，推送同样不通过。
+后台面板会始终提示当前站点地址与该域名要求，不再仅在内网/本地地址时提示。
 
 ## 设置项
 
@@ -52,13 +55,29 @@ BlogsClub 要求推送参数 `link` 的域名与凭证绑定的博客域名一�
 
 ## 目录结构
 
-```
+```text
 zblog-plugin-blogsclub-push/
-├── include.php    # 插件全部代码（单文件）
-├── plugin.xml     # 插件元数据
-├── logo.png       # 插件图标
-├── README.md
-└── .gitignore
+├── include.php             插件注册入口与生命周期
+├── main.php                后台面板入口
+├── plugin.xml              插件元数据（<path> 指向 main.php，<include> 指向 include.php）
+├── ui/
+│   └── panel.php           后台面板模板
+├── core/
+│   ├── config.php          常量、配置读写与时间偏差
+│   ├── database.php        数据表检测、建表与查询封装
+│   ├── post.php            文章读取、链接生成与文本辅助
+│   ├── push.php            推送接口、签名与 HTTP 请求
+│   ├── queue.php           推送队列、重试与存量补推
+│   ├── logs.php            推送日志与统计
+│   ├── admin.php           后台地址与展示辅助
+│   ├── ajax.php            AJAX 请求校验与分发
+│   ├── settings.php        后台设置保存处理
+│   └── hooks.php           钩子注册与发布回调
+├── assets/
+│   ├── css/panel.css       后台面板样式
+│   └── js/panel.js         后台面板脚本
+├── logo.png                插件图标
+└── README.md
 ```
 
 ## 排错
@@ -73,5 +92,6 @@ zblog-plugin-blogsclub-push/
 
 ## 版本记录
 
+- **1.3.0**：拆分为多文件分层架构（`include.php` / `main.php` / `core/` / `ui/` / `assets/`），数据库检测与建表逻辑独立到 `core/database.php`；修正域名要求提示文案，明确域名不一致与是否为内网/本地地址无关，面板始终展示当前站点地址与域名一致性要求。
 - **1.2.0**：重写为紧凑单文件架构；修复 JS 保留字导致按钮无响应；修复推送链接生成；修复摘要超长；日志展示接口失败明细；模块改为 Z-BlogPHP 原生 AJAX 通道（`Filter_Plugin_Cmd_Ajax`）。
 - **1.0.x**：初版移植。
