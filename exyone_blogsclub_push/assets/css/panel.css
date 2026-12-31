@@ -9,8 +9,10 @@
 .bcp-badge-success{background:#e6f7ee;color:#1e9e5a}.bcp-badge-error{background:#fdeaea;color:#dc3545}
 .bcp-badge-skip{background:#f0f2f5;color:#888}.bcp-badge-pending{background:#fff7e6;color:#d48806}.bcp-badge-sending{background:#e6f4ff;color:#1677ff}
 .bcp-alert,.bcp-notice{padding:8px 12px;border-radius:4px;margin:10px 0}.bcp-alert{background:#fdeaea;color:#a93226}.bcp-notice{background:#fff7e6;color:#a86a00}
-.bcp-domain-note{line-height:1.7}
+.bcp-domain-note{line-height:1.7;position:relative;padding-right:36px}
 .bcp-domain-note code{padding:1px 5px;border-radius:3px;background:#f6e7c8;color:#7a4a00;font-size:12px}
+.bcp-notice-close{position:absolute;top:6px;right:8px;border:0;background:transparent;color:#a86a00;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
+.bcp-notice-close:hover{color:#7a4a00}
 #bcp-message{word-break:break-word}
 @media(max-width:767px){.bcp-cards{gap:10px}.bcp-card{flex:1 1 calc(50% - 5px);padding:12px 14px}.bcp-card-value{font-size:18px}.bcp-toolbar-btns .button{flex:1 1 auto}}
 @media(max-width:400px){.bcp-card{flex:1 1 100%}}

@@ -6,6 +6,20 @@
   var AUTO = CONFIG.auto === true;
   if (!TOKEN) { var m = document.querySelector('meta[name="csrfToken"]'); if (m) { TOKEN = m.getAttribute('content') || ''; } }
   function el(id) { return document.getElementById(id); }
+  (function () {
+    var note = el('bcp-domain-note');
+    if (!note) { return; }
+    var KEY = 'bcp_domain_note_dismissed';
+    var dismissed = false;
+    try { dismissed = window.localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (dismissed) { note.style.display = 'none'; return; }
+    var close = el('bcp-domain-note-close');
+    if (!close) { return; }
+    close.addEventListener('click', function () {
+      note.style.display = 'none';
+      try { window.localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  })();
   function show(type, msg) {
     var box = el('bcp-message');
     if (!box) { window.alert(String(msg)); return; }
